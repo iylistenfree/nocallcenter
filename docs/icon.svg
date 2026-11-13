@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B" />
+      <stop offset="50%" stop-color="#1C2541" />
+      <stop offset="100%" stop-color="#14213D" />
+    </linearGradient>
+    <linearGradient id="shieldGradient" x1="30" y1="21" x2="78" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B4D8" />
+      <stop offset="60%" stop-color="#0077B6" />
+      <stop offset="100%" stop-color="#023E8A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background with smooth rounded squircle corners for app stores -->
+  <rect x="0" y="0" width="108" height="108" rx="24" fill="url(#bgGradient)" />
+
+  <!-- Subtle glow circles -->
+  <circle cx="54" cy="54" r="42" fill="rgba(255,255,255,0.082)" />
+  <circle cx="54" cy="54" r="30" fill="rgba(0,229,255,0.051)" />
+
+  <!-- Shield Base Drop Shadow -->
+  <path d="M54,23 L79,33 C79,56 68,72 54,82 C40,72 29,56 29,33 Z" fill="rgba(0,0,0,0.25)" />
+
+  <!-- Protective Shield Gradient -->
+  <path d="M54,21 L78,31 C78,54 67,70 54,80 C41,70 30,54 30,31 Z" fill="url(#shieldGradient)" />
+
+  <!-- Shield Inner Border Highlight -->
+  <path d="M54,24 L75,33 C75,53 65,67 54,76 C43,67 33,53 33,33 Z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+
+  <!-- Phone Receiver Icon (White) -->
+  <path d="M44.5,40.5 C43.5,40.5 42.5,41.2 42.2,42.2 C41.5,44.5 41.5,47.8 43.5,51.5 C45.5,55.2 48.5,58.2 52.2,60.2 C55.9,62.2 59.2,62.2 61.5,61.5 C62.5,61.2 63.2,60.2 63.2,59.2 L63.2,56.5 C63.2,55.5 62.5,54.7 61.5,54.5 L58.2,53.8 C57.4,53.6 56.5,54 56,54.6 L54.8,56 C52.5,54.8 50.8,53.1 49.6,50.8 L51,49.6 C51.6,49.1 52,48.2 51.8,47.4 L51.1,44.1 C50.9,43.1 50.1,42.4 49.1,42.4 Z" fill="#FFFFFF" />
+
+  <!-- Anti-Spam Slash (Vibrant Coral Red with White Outline) -->
+  <path d="M66,35 L69,38 L42,67 L39,64 Z" fill="#EF4444" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+</svg>
