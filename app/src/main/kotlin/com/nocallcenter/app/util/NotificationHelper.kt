@@ -27,12 +27,23 @@ class NotificationHelper(private val context: Context) {
 
     private fun createNotificationChannels() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val silentSuffix = context.getString(R.string.notif_channel_silent_suffix)
+
             val callsChannel = NotificationChannel(
                 CHANNEL_CALLS_ID,
                 context.getString(R.string.nav_history),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
                 description = "Notifiche per chiamate schermate e bloccate"
+            }
+
+            val callsSilentChannel = NotificationChannel(
+                CHANNEL_CALLS_SILENT_ID,
+                "${context.getString(R.string.nav_history)} ($silentSuffix)",
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = "Notifiche silenziose per chiamate schermate e bloccate"
+                setSound(null, null)
             }
 
             val alertsChannel = NotificationChannel(
@@ -43,23 +54,38 @@ class NotificationHelper(private val context: Context) {
                 description = "Avvisi di sicurezza su soglia e budget SMS"
             }
 
+            val alertsSilentChannel = NotificationChannel(
+                CHANNEL_ALERTS_SILENT_ID,
+                "${context.getString(R.string.budget_card_title)} ($silentSuffix)",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Avvisi silenziosi su soglia e budget SMS"
+                setSound(null, null)
+            }
+
             notificationManager.createNotificationChannel(callsChannel)
+            notificationManager.createNotificationChannel(callsSilentChannel)
             notificationManager.createNotificationChannel(alertsChannel)
+            notificationManager.createNotificationChannel(alertsSilentChannel)
         }
     }
 
-    fun showCallScreenedNotification(phoneNumber: String, outcome: CallScreeningOutcome) {
+    private fun hasNotificationPermission(): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.POST_NOTIFICATIONS
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                return
-            }
+            return ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
         }
+        return true
+    }
+
+    fun showCallScreenedNotification(phoneNumber: String, outcome: CallScreeningOutcome) {
+        if (!hasNotificationPermission()) return
 
         val prefs = AppPreferences(context)
+        val soundEnabled = prefs.isNotificationSoundEnabled
+        val channelId = if (soundEnabled) CHANNEL_CALLS_ID else CHANNEL_CALLS_SILENT_ID
 
         val openAppIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -105,12 +131,13 @@ class NotificationHelper(private val context: Context) {
             CallScreeningOutcome.ALLOWED_CONTACT -> return
         }
 
-        val notification = NotificationCompat.Builder(context, CHANNEL_CALLS_ID)
+        val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_notification_overlay)
             .setContentTitle(title)
             .setContentText(content)
             .setStyle(NotificationCompat.BigTextStyle().bigText(content))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setSilent(!soundEnabled)
             .setContentIntent(pendingIntent)
             .addAction(
                 android.R.drawable.star_on,
@@ -125,15 +152,11 @@ class NotificationHelper(private val context: Context) {
     }
 
     fun showBudgetExhaustedAlert() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.POST_NOTIFICATIONS
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                return
-            }
-        }
+        if (!hasNotificationPermission()) return
+
+        val prefs = AppPreferences(context)
+        val soundEnabled = prefs.isNotificationSoundEnabled
+        val channelId = if (soundEnabled) CHANNEL_ALERTS_ID else CHANNEL_ALERTS_SILENT_ID
 
         val openAppIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -145,12 +168,13 @@ class NotificationHelper(private val context: Context) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(context, CHANNEL_ALERTS_ID)
+        val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.stat_sys_warning)
             .setContentTitle(context.getString(R.string.budget_card_title))
             .setContentText(context.getString(R.string.budget_exhausted_warning))
             .setStyle(NotificationCompat.BigTextStyle().bigText(context.getString(R.string.budget_exhausted_warning)))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setSilent(!soundEnabled)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .build()
@@ -160,7 +184,9 @@ class NotificationHelper(private val context: Context) {
 
     companion object {
         const val CHANNEL_CALLS_ID = "channel_screened_calls"
+        const val CHANNEL_CALLS_SILENT_ID = "channel_screened_calls_silent"
         const val CHANNEL_ALERTS_ID = "channel_budget_alerts"
+        const val CHANNEL_ALERTS_SILENT_ID = "channel_budget_alerts_silent"
         const val NOTIFICATION_BUDGET_ID = 9999
     }
 }

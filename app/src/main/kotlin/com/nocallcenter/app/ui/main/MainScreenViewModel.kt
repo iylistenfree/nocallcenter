@@ -83,6 +83,8 @@ class MainScreenViewModel(private val repository: DataRepository) : ViewModel() 
 
     fun setAutoCheckUpdatesEnabled(enabled: Boolean) = repository.setAutoCheckUpdatesEnabled(enabled)
 
+    fun setNotificationSoundEnabled(enabled: Boolean) = repository.setNotificationSoundEnabled(enabled)
+
     fun setSmsTemplate(template: String) = repository.setSmsTemplate(template)
 
     fun resetSmsTemplate() = repository.resetSmsTemplate()

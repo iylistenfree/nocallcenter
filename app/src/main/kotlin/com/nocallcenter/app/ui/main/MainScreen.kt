@@ -88,13 +88,13 @@ fun MainScreen(
                 context.packageManager.getPackageInfo(
                     context.packageName,
                     android.content.pm.PackageManager.PackageInfoFlags.of(0)
-                ).versionName ?: "1.3.0"
+                ).versionName ?: "1.4.0"
             } else {
                 @Suppress("DEPRECATION")
-                context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.3.0"
+                context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.4.0"
             }
         } catch (e: Exception) {
-            "1.3.0"
+            "1.4.0"
         }
     }
 
@@ -1285,6 +1285,41 @@ fun SettingsContent(
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = if (editingTemplate.length > 160) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+        }
+
+        // Section: Notifications
+        Text(
+            text = stringResource(R.string.settings_notifications_section),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Bold
+        )
+
+        Card(shape = RoundedCornerShape(16.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.setting_notification_sound),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = stringResource(R.string.setting_notification_sound_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = state.isNotificationSoundEnabled,
+                        onCheckedChange = { viewModel.setNotificationSoundEnabled(it) }
                     )
                 }
             }

@@ -143,6 +143,11 @@
     <string name="setting_paypal_username">Nome Utente PayPal.me</string>
     <string name="setting_paypal_username_desc">Inserisci il tuo link o nome utente PayPal.me per ricevere donazioni direttamente (es. paypal.me/iltuonome).</string>
 
+    <string name="settings_notifications_section">Notifiche</string>
+    <string name="setting_notification_sound">Suono Notifiche</string>
+    <string name="setting_notification_sound_desc">Riproduci un suono quando arrivano notifiche per chiamate bloccate o avvisi sul plafond SMS.</string>
+    <string name="notif_channel_silent_suffix">Silenzioso</string>
+
     <string name="settings_permissions_section">Permessi Richiesti</string>
     <string name="perm_contacts">Contatti (Per riconoscere i numeri in rubrica)</string>
     <string name="perm_sms">Invio SMS (Per rispondere automaticamente ai numeri bloccati)</string>

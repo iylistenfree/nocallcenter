@@ -75,6 +75,10 @@ class AppPreferences(private val context: Context) {
         get() = prefs.getBoolean(KEY_AUTO_CHECK_UPDATES, true)
         set(value) = prefs.edit().putBoolean(KEY_AUTO_CHECK_UPDATES, value).apply()
 
+    var isNotificationSoundEnabled: Boolean
+        get() = prefs.getBoolean(KEY_NOTIFICATION_SOUND_ENABLED, true)
+        set(value) = prefs.edit().putBoolean(KEY_NOTIFICATION_SOUND_ENABLED, value).apply()
+
     var lastUpdateCheckTimestamp: Long
         get() = prefs.getLong(KEY_LAST_UPDATE_CHECK, 0L)
         set(value) = prefs.edit().putLong(KEY_LAST_UPDATE_CHECK, value).apply()
@@ -104,6 +108,7 @@ class AppPreferences(private val context: Context) {
         private const val KEY_SMS_TEMPLATE = "pref_sms_template"
         private const val KEY_PAYPAL_USERNAME = "pref_paypal_username"
         private const val KEY_AUTO_CHECK_UPDATES = "pref_auto_check_updates"
+        private const val KEY_NOTIFICATION_SOUND_ENABLED = "pref_notification_sound_enabled"
         private const val KEY_LAST_UPDATE_CHECK = "pref_last_update_check"
         private const val KEY_DISMISSED_UPDATE_TAG = "pref_dismissed_update_tag"
     }

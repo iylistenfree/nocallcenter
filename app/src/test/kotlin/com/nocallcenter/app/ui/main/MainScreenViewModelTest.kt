@@ -67,6 +67,18 @@ class MainScreenViewModelTest {
     }
 
     @Test
+    fun testNotificationSoundSetting() = runTest {
+        val repo = FakeDataRepository()
+        val viewModel = MainScreenViewModel(repo)
+
+        assertTrue(repo.appState.value.isNotificationSoundEnabled)
+        viewModel.setNotificationSoundEnabled(false)
+        assertEquals(false, repo.appState.value.isNotificationSoundEnabled)
+        viewModel.setNotificationSoundEnabled(true)
+        assertEquals(true, repo.appState.value.isNotificationSoundEnabled)
+    }
+
+    @Test
     fun testClearCallHistory() = runTest {
         val repo = FakeDataRepository()
         val viewModel = MainScreenViewModel(repo)
@@ -113,6 +125,7 @@ private class FakeDataRepository : DataRepository {
     override fun setBillingCycleDay(day: Int) { _state.value = _state.value.copy(billingCycleDay = day) }
     override fun setAntiFloodEnabled(enabled: Boolean) { _state.value = _state.value.copy(isAntiFloodEnabled = enabled) }
     override fun setAutoCheckUpdatesEnabled(enabled: Boolean) { _state.value = _state.value.copy(isAutoCheckUpdatesEnabled = enabled) }
+    override fun setNotificationSoundEnabled(enabled: Boolean) { _state.value = _state.value.copy(isNotificationSoundEnabled = enabled) }
     override fun setSmsTemplate(template: String) { _state.value = _state.value.copy(smsTemplate = template) }
     override fun resetSmsTemplate() { _state.value = _state.value.copy(smsTemplate = "") }
     override fun clearCallHistory() { _state.value = _state.value.copy(screenedCalls = emptyList()) }

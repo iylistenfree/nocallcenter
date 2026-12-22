@@ -24,6 +24,7 @@ data class AppState(
     val billingCycleDay: Int = 1,
     val isAntiFloodEnabled: Boolean = true,
     val isAutoCheckUpdatesEnabled: Boolean = true,
+    val isNotificationSoundEnabled: Boolean = true,
     val smsTemplate: String = "",
     val paypalUrl: String = AppPreferences.PAYPAL_URL,
     val screenedCalls: List<ScreenedCall> = emptyList(),
@@ -48,6 +49,7 @@ interface DataRepository {
     fun setBillingCycleDay(day: Int)
     fun setAntiFloodEnabled(enabled: Boolean)
     fun setAutoCheckUpdatesEnabled(enabled: Boolean)
+    fun setNotificationSoundEnabled(enabled: Boolean)
     fun setSmsTemplate(template: String)
     fun resetSmsTemplate()
     fun clearCallHistory()
@@ -88,6 +90,7 @@ class DefaultDataRepository(private val context: Context) : DataRepository {
             billingCycleDay = prefs.billingCycleDay,
             isAntiFloodEnabled = prefs.isAntiFloodEnabled,
             isAutoCheckUpdatesEnabled = prefs.isAutoCheckUpdatesEnabled,
+            isNotificationSoundEnabled = prefs.isNotificationSoundEnabled,
             smsTemplate = prefs.customSmsTemplate,
             paypalUrl = AppPreferences.PAYPAL_URL,
             screenedCalls = db.getAllCalls(limit = 100),
@@ -169,6 +172,11 @@ class DefaultDataRepository(private val context: Context) : DataRepository {
 
     override fun setAutoCheckUpdatesEnabled(enabled: Boolean) {
         prefs.isAutoCheckUpdatesEnabled = enabled
+        reloadState()
+    }
+
+    override fun setNotificationSoundEnabled(enabled: Boolean) {
+        prefs.isNotificationSoundEnabled = enabled
         reloadState()
     }
 

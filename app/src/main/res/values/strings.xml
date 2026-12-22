@@ -143,6 +143,11 @@
     <string name="setting_paypal_username">PayPal.me Username</string>
     <string name="setting_paypal_username_desc">Enter your PayPal.me link or handle to receive coffees directly.</string>
 
+    <string name="settings_notifications_section">Notifications</string>
+    <string name="setting_notification_sound">Notification Sound</string>
+    <string name="setting_notification_sound_desc">Play a sound when notifications for blocked calls or SMS budget alerts appear.</string>
+    <string name="notif_channel_silent_suffix">Silent</string>
+
     <string name="settings_permissions_section">Required Permissions</string>
     <string name="perm_contacts">Contacts (To verify saved numbers)</string>
     <string name="perm_sms">Send SMS (To reply to blocked callers)</string>
